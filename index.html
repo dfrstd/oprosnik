@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Социальный опрос: Спорт</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1584466977773-30c208b4d51f?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.92); /* Полупрозрачный белый фон */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        button {
+            display: block;
+            margin: 30px auto 0;
+            padding: 12px 30px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .thankyou {
+            text-align: center;
+            font-size: 20px;
+            color: green;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Социальный опрос: Отношение к спорту</h1>
+
+    <form id="surveyForm">
+        <div class="question">
+            <label>1. Занимаетесь ли вы спортом регулярно?</label>
+            <input type="radio" name="q1" value="Да"> Да
+            <input type="radio" name="q1" value="Нет"> Нет
+        </div>
+
+        <div class="question">
+            <label>2. Сколько раз в неделю вы тренируетесь?</label>
+            <select name="q2">
+                <option>0</option>
+                <option>1-2</option>
+                <option>3-4</option>
+                <option>5 и более</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <label>3. Какой вид спорта вы предпочитаете?</label>
+            <input type="text" name="q3" placeholder="Например: футбол, плавание...">
+        </div>
+
+        <div class="question">
+            <label>4. Что вас мотивирует заниматься спортом?</label>
+            <textarea name="q4" rows="3"></textarea>
+        </div>
+
+        <div class="question">
+            <label>5. Поддерживаете ли вы спортивные мероприятия в своём городе?</label>
+            <input type="radio" name="q5" value="Да"> Да
+            <input type="radio" name="q5" value="Нет"> Нет
+        </div>
+
+        <button type="submit">Отправить</button>
+    </form>
+
+    <div class="thankyou" id="thankyouMessage" style="display: none;">
+        Спасибо за участие в опросе!
+    </div>
+</div>
+
+<script>
+    // JavaScript для кнопки "Отправить"
+    const form = document.getElementById('surveyForm');
+    const thankyouMessage = document.getElementById('thankyouMessage');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); // Отключаем перезагрузку страницы
+
+        // Можно тут отправить данные на сервер (если хочешь)
+        form.style.display = 'none';
+        thankyouMessage.style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
